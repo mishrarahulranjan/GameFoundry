@@ -1,0 +1,6 @@
+rootProject.name = "gamefoundry"
+
+include "gamefoundry-api"
+include "gamefoundry-service"
+include "gamefoundry-core"
+include "gamefoundry-ui"

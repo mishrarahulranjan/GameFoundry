@@ -1,0 +1,11 @@
+dependencies {
+    implementation project(":gamefoundry-service")
+}
+
+tasks.processResources {
+    dependsOn(":gamefoundry-ui:npmBuild")
+
+    from("../gamefoundry-ui/dist") {
+        into "static"
+    }
+}

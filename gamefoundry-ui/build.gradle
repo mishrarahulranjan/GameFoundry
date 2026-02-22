@@ -1,0 +1,22 @@
+plugins {
+    id "com.github.node-gradle.node" version "7.0.2"
+}
+
+node {
+    version = "20.10.0"
+    npmVersion = "10.2.0"
+    download = true
+}
+
+tasks.register("npmInstall", com.github.gradle.node.npm.task.NpmTask) {
+    args = ["install"]
+}
+
+tasks.register("npmBuild", com.github.gradle.node.npm.task.NpmTask) {
+    dependsOn "npmInstall"
+    args = ["run", "build"]
+}
+
+tasks.named("build") {
+    dependsOn "npmBuild"
+}
